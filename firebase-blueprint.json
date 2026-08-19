@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile for Volunteers and NGO Admins in SavaLinkAI",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 250 },
+        "role": { "type": "string", "enum": ["volunteer", "ngo_admin"] },
+        "location": { "type": "string", "maxLength": 200 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "phone": { "type": "string", "maxLength": 50 },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "rating": { "type": "number" },
+        "status": { "type": "string", "enum": ["available", "busy", "offline"] },
+        "impactPoints": { "type": "number" },
+        "tasksCompleted": { "type": "number" },
+        "badges": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "NgoProfile": {
+      "title": "NgoProfile",
+      "description": "NGO organization profile details and verification record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "ngoName": { "type": "string", "maxLength": 200 },
+        "darpanId": { "type": "string", "maxLength": 100 },
+        "focusAreas": { "type": "array", "items": { "type": "string" } },
+        "address": { "type": "string", "maxLength": 300 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "phone": { "type": "string", "maxLength": 50 },
+        "verificationStatus": { "type": "string", "enum": ["verified", "pending", "unverified"] },
+        "verificationNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "userId", "ngoName"]
+    },
+    "TaskAlert": {
+      "title": "TaskAlert",
+      "description": "Needs, volunteer tasks, and urgent SOS alerts posted by NGOs or citizen reporters",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "ngoId": { "type": "string", "maxLength": 128 },
+        "ngoName": { "type": "string", "maxLength": 200 },
+        "requiredSkills": { "type": "array", "items": { "type": "string" } },
+        "urgency": { "type": "string", "enum": ["normal", "sos"] },
+        "category": { "type": "string", "maxLength": 100 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "address": { "type": "string", "maxLength": 300 },
+        "volunteersNeeded": { "type": "number" },
+        "assignedVolunteers": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["open", "in_progress", "completed"] },
+        "impactSummary": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "title", "description", "ngoId", "urgency", "status"]
+    },
+    "ImpactCertificate": {
+      "title": "ImpactCertificate",
+      "description": "AI-generated volunteer impact certificates and badges for verified social contributions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "volunteerId": { "type": "string", "maxLength": 128 },
+        "volunteerName": { "type": "string", "maxLength": 150 },
+        "taskId": { "type": "string", "maxLength": 128 },
+        "taskTitle": { "type": "string", "maxLength": 200 },
+        "ngoName": { "type": "string", "maxLength": 200 },
+        "issuedAt": { "type": "string", "maxLength": 50 },
+        "hoursContributed": { "type": "number" },
+        "aiSummary": { "type": "string", "maxLength": 2000 },
+        "badgeEarned": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "volunteerId", "taskId", "taskTitle", "ngoName"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Collection of user profiles for volunteers and NGO admins"
+    },
+    "/ngo_profiles/{ngoProfileId}": {
+      "schema": { "$ref": "#/entities/NgoProfile" },
+      "description": "NGO organization registration details and verification status"
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskAlert" },
+      "description": "Volunteering tasks and emergency SOS alerts"
+    },
+    "/certificates/{certificateId}": {
+      "schema": { "$ref": "#/entities/ImpactCertificate" },
+      "description": "Issued impact certificates and digital badges"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "SavaLinkAI",
+  "description": "Real-time AI-powered social-impact platform connecting volunteers and NGOs with SOS alerts, search & map grounding, AI matchmaking, and voice/text reporting chatbot.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
